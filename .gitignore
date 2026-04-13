@@ -1,0 +1,131 @@
+# tephra-route .gitignore
+# started this like 3 times, finally just copying from the windborne-dust repo
+# and adapting. Kofi said to just use a template but I hate templates
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+.installed.cfg
+
+# venvs — we have like 4 different ones because nobody agreed on a name
+venv/
+.venv/
+env/
+ENV/
+tephra_env/
+ash_env/
+route_env/
+# Прошу не удалять — это нужно
+.localenv/
+
+# === Secrets / Keys ===
+# TODO: rotate the prod stripe key, been meaning to since February
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+config/secrets/
+*_credentials.json
+service_account*.json
+# Valeria put her gcloud key in here once and it was a whole thing
+gcloud_key*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 왜 이게 계속 생기는지 모르겠음
+.project
+.classpath
+
+# === Testing ===
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+# CR-2291: figure out why the integration tests dump here
+test_artifacts/
+
+# === Satellite & Raster Cache ===
+# these can get HUGE. like 40gb huge. ask me how i know
+satellite_cache/
+raster_cache/
+*.tif
+*.tiff
+*.geotiff
+# keep the sample ones though
+!samples/*.tif
+!samples/*.tiff
+ash_dispersion_cache/
+wind_model_cache/
+goes_downloads/
+modis_cache/
+# Dmitri's preprocessing dumps live here when he runs the pipeline locally
+raw_feeds/
+tmp_raster/
+*.nc
+*.hdf5
+*.h5
+# não apagar os arquivos de exemplo
+!examples/*.nc
+
+# === Build Artifacts ===
+*.so
+*.dll
+*.dylib
+target/
+*.log
+logs/
+*.tmp
+*.bak
+*.orig
+
+# === Jupyter ===
+.ipynb_checkpoints/
+# JIRA-8827: clean up the notebook mess before the sprint review
+scratch_notebooks/
+
+# === Airspace model outputs ===
+# these are reproducible, no need to track them
+# (in theory. in practice buenos suerte)
+model_outputs/
+notam_drafts/
+ash_plumes/
+flight_corridor_masks/
+
+# === Database ===
+*.sqlite
+*.sqlite3
+*.db
+local.db
+dev.db
+# пока не трогай это
+migrations/local_*
+
+# === Docker ===
+.docker-sync/
